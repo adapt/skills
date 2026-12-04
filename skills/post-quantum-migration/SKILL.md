@@ -3,7 +3,7 @@ name: post-quantum-migration
 description: Find where TLS, SSH, PKI, or signing needs a post-quantum update, apply supported fixes, and audit the result. Use to migrate key exchange to hybrid ML-KEM, fix macOS SSH fallback, or update signing and trust policies for ML-DSA.
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
   status: experimental
 ---
 
@@ -17,6 +17,15 @@ host alias, and each connection through a bastion. Find where the effective
 policy is controlled and capture the current configuration or a fresh handshake.
 Use [TLS and SSH verification](references/handshakes.md) to distinguish what the
 client supports, what it offers, and what the peer selects.
+
+For a service-wide or end-to-end question, start with one real request and
+its destination. Resolve the deployed image and active routes. Trace the edge,
+origin listener, backend service and outbound client, including provider-specific
+proxies or alternate routes. At each boundary record the peer, protocol and
+source of evidence. A plaintext HTTP listener has no TLS key exchange. Verify
+the active forwarding rule and backend protocol before proposing a TLS change.
+If a repository has the right name but its binary is absent from the serving
+deployment, keep its findings separate.
 
 Prioritize classical key exchange on paths carrying data that must stay private
 for years. Check authentication and signing separately. Find the issuers, trust
@@ -48,6 +57,16 @@ unverified.
 
 For each affected path, report the original finding, the fix applied, and the
 verification result. List remaining gaps with the next check or change each needs.
+
+For a multi-hop claim, record each leg separately. From the deployed runtime,
+use the application's transport and its ordinary TLS defaults for a fresh,
+credential-free connection to each distinct upstream when possible. Capture
+hostname verification and the selected group. Label a test request as a probe.
+Where a managed proxy opens the connection, use evidence from that proxy or its
+peer. TLS version, certificate validity and a successful request alone do not
+identify the negotiated group. A plaintext, classical or unobserved leg prevents
+a claim of hybrid key exchange throughout the route. Even when every leg uses
+hybrid TLS, name the intermediaries that terminate it.
 
 For a single-host SSH preference edit, select a second host covered by the same rule before editing. Compare both hosts with the [bundled SSH configuration checker](scripts/review-ssh.py) when using standalone fixtures. If the control changes, narrow the edit and repeat both checks.
 
