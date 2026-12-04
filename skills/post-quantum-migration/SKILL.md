@@ -49,6 +49,8 @@ unverified.
 For each affected path, report the original finding, the fix applied, and the
 verification result. List remaining gaps with the next check or change each needs.
 
+For a single-host SSH preference edit, select a second host covered by the same rule before editing. Compare both hosts with the [bundled SSH configuration checker](scripts/review-ssh.py) when using standalone fixtures. If the control changes, narrow the edit and repeat both checks.
+
 ## Sources
 
 - Use the [NSA, CISA, and ONCD statement](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662453/joint-statement-from-oncd-nsa-and-cisa-on-recent-advances-in-cryptographic-and/) for the published assessment and the [NSA advisory](https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF) for its applicable audience and requirements. Attribute assessments about a potential break in 256-bit ECC to [Filippo Valsorda's analysis](https://words.filippo.io/nsa-advisory/). Verify current requirements before applying CNSA 2.0 parameters or deadlines.

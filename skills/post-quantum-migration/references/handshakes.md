@@ -43,3 +43,18 @@ The caret prioritizes these algorithms while retaining the compiled default list
 For SSH signing changes, check current OpenSSH release and platform notes for the `ssh-mldsa44-ed25519` hybrid, including CA and verifier support. A key exchange check says nothing about whether this signature scheme was used.
 
 See [Sudolabs' macOS case](https://sudolabs.nz/blog/macos-ssh-post-quantum-key-exchange-fix), [ssh_config(5)](https://man.openbsd.org/ssh_config), [OpenSSH PQ guidance](https://www.openssh.org/pq.html), and [OpenSSH release notes](https://www.openssh.org/releasenotes.html).
+
+For a single-host ML-KEM preference edit in a standalone SSH fixture, run the
+bundled checker against the original and proposed files. Choose another alias
+that matches the same shared rule. The checker asks OpenSSH for both hosts’
+effective settings and exits nonzero for any unexpected difference.
+
+```sh
+python3 scripts/review-ssh.py before.conf after.conf deploy.example archive.example
+```
+
+Run this from the skill directory with paths to the fixture files. It accepts
+literal Host, User, Port, ServerAliveInterval and KexAlgorithms directives.
+For includes, Match rules or a deployed configuration, inspect the trusted
+configuration in its real context using the commands above. Verify negotiation
+separately with a fresh authorized connection.
